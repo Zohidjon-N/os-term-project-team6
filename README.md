@@ -9,7 +9,7 @@
 | :--- | :--- | :--- |
 | Protocol and client | Nematov Nurmuhammad | U2410164 |
 | Scheduler and policy | Ochilov Madaminbek | U2410174 |
-| Worker and limits | O'ktamov Javohir | U2410187 |
+| Worker and limits | O'ktamov Javohir | U2410178 |
 | Durability and recovery | Nizomxonov Javohir | U2410167 |
 | Operations and report | Najmiddinov Zohidjon | U2410158 |
-| Testing and load | Pardayev Abbosbek | U2410178 |
+| Testing and load | Pardayev Abbosbek | U2410187 |
