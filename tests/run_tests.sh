@@ -103,9 +103,9 @@ check 1 "make builds server, worker and client in the root" \
     test -x "$ROOT/server" -a -x "$ROOT/worker" -a -x "$ROOT/client"
 check 1 "make printed no warnings" test "$(grep -c 'warning' "$WORK/make.log")" = 0
 start_server "$WORK/server.out"
-start_worker "$WORK/worker.out" 1
 check 1 "server prints 'server: listening on port $PORT'" \
     wait_line "$WORK/server.out" "server: listening on port $PORT" 3
+start_worker "$WORK/worker.out" 1         # only after the server listens
 check 1 "worker prints 'worker: connected to $HOST:$PORT, K=1'" \
     wait_line "$WORK/worker.out" "worker: connected to $HOST:$PORT, K=1" 3
 sleep 0.5
@@ -270,7 +270,9 @@ kill -TERM "$SPID"; wait_exit "$SPID" 4000
 # ---------------------------------------------------------------- row 13
 echo "-- row 13 (Details 2): crash recovery with kill -9"
 rm -rf "$WORK/jobs.log" "$WORK/out"
-start_server "$WORK/s13a.out"; start_worker "$WORK/w13a.out" 1
+start_server "$WORK/s13a.out"
+wait_line "$WORK/s13a.out" "listening on port $PORT" 3
+start_worker "$WORK/w13a.out" 1
 wait_line "$WORK/w13a.out" "connected to" 4
 A="$(cl submit "echo a" 10)"
 sleep 2
