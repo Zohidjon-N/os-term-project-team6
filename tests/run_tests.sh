@@ -175,10 +175,12 @@ check 6 "all three DONE 0 within 12 s" test "$ALLDONE" = 1
 echo "-- row 7: eight clients in the same second"
 rm -f "$WORK"/c7_*
 T0="$(ms)"
+PIDS7=()
 for i in 1 2 3 4 5 6 7 8; do
     ( cl submit "sleep 2" 10 > "$WORK/c7_$i" 2>/dev/null ) &
+    PIDS7+=($!)                 # $! = PID of the client just started
 done
-wait
+wait "${PIDS7[@]}"              # only the 8 clients, not server/worker
 T1="$(ms)"
 cat "$WORK"/c7_* > "$WORK/ids7"
 check 7 "eight different ids (T6-n)" \
